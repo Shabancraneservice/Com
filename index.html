@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaban Crane Service | Gulmarg & Srinagar, J&K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #14181f;
+      --surface-2: #1c222c;
+      --amber: #f5b800;
+      --amber-2: #ffd43b;
+      --text: #f3f5f8;
+      --muted: #a8b2c1;
+      --line: rgba(245, 184, 0, 0.24);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    section[id] { scroll-margin-top: 78px; }
+
+    /* Hazard accent bar */
+    .hazard {
+      height: 5px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--amber),
+        var(--amber) 12px,
+        #111 12px,
+        #111 24px
+      );
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 13, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--amber);
+      background: #000;
+    }
+
+    .brand-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.6px;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 6px; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    nav a:hover { background: var(--amber); color: #0b0d10; font-weight: 700; }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--amber);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 72px 20px;
+      background:
+        linear-gradient(110deg, rgba(11,13,16,0.92) 0%, rgba(11,13,16,0.68) 58%, rgba(11,13,16,0.88) 100%),
+        url('IMG-20260716-WA0003.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner { max-width: 1220px; margin: 0 auto; width: 100%; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(245, 184, 0, 0.1);
+      color: var(--amber-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.3rem, 5.5vw, 4rem);
+      line-height: 1.06;
+      max-width: 780px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--amber); }
+
+    .hero p {
+      color: #d6dce5;
+      max-width: 650px;
+      font-size: 1.04rem;
+      margin-bottom: 26px;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 11px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-amber { background: var(--amber); color: #0b0d10; }
+    .btn-call { background: #16a34a; color: #fff; }
+    .btn-wa { background: #25d366; color: #071b0e; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
+    .btn-fb { background: #1877f2; color: #fff; }
+    .btn-yt { background: #ff0033; color: #fff; }
+    .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 66px 20px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      max-width: 1120px;
+      margin: -42px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .metric strong { font-family: 'Chakra Petch', sans-serif; font-size: 1.65rem; color: var(--amber); display: block; }
+    .metric span { color: var(--muted); font-size: 0.84rem; }
+
+    .sec-head { margin-bottom: 32px; }
+    .sec-head .tag {
+      display: inline-block;
+      color: var(--amber);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 { font-family: 'Chakra Petch', sans-serif; font-size: clamp(1.75rem, 3.8vw, 2.5rem); }
+    .sec-head p { color: var(--muted); max-width: 720px; margin-top: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 { font-family: 'Chakra Petch', sans-serif; color: var(--amber-2); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    .map-frame {
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .social-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* Gallery & Videos */
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .photo-tile {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; transition: 0.35s; }
+    .photo-tile:hover img { transform: scale(1.06); }
+
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 24px; }
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .video-box video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #000; display: block; }
+    .video-label { padding: 12px 16px; font-weight: 700; color: var(--amber); font-size: 0.92rem; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.84rem; color: var(--amber-2); margin-bottom: 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #0d1015;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    footer {
+      background: #07090c;
+      border-top: 1px solid var(--line);
+      padding: 44px 20px 22px;
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px;
+    }
+    footer h4 { font-family: 'Chakra Petch', sans-serif; color: var(--amber); margin-bottom: 12px; }
+    footer a, footer p { color: var(--muted); font-size: 0.9rem; text-decoration: none; display: block; margin-bottom: 7px; }
+    footer a:hover { color: var(--amber); }
+
+    .copy {
+      max-width: 1220px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Floating Action Stack */
+    .float-actions {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fab {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    }
+    .fab-call { background: #16a34a; }
+    .fab-wa { background: #25d366; color: #062110; }
+
+    /* Lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 92%; max-height: 86vh; border-radius: 12px; border: 2px solid var(--amber); }
+    .modal-close { position: absolute; top: 18px; right: 26px; font-size: 2.3rem; color: var(--amber); cursor: pointer; }
+
+    @media (max-width: 860px) {
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .burger { display: inline-flex; align-items: center; justify-content: center; }
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0d1015;
+        flex-direction: column;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      nav ul.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hazard"></div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#home">
+        <img src="logo%20IMG-20260716-WA0003.jpg" alt="Shaban Crane Service Logo" />
+        <div>
+          <div class="brand-title">SHABAN CRANE SERVICE</div>
+          <div class="brand-sub">Gulmarg &amp; Srinagar, J&amp;K</div>
+        </div>
+      </a>
+      <button class="burger" onclick="toggleNav()" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <nav>
+        <ul id="navList">
+          <li><a href="#home" onclick="closeNav()">Home</a></li>
+          <li><a href="#locations" onclick="closeNav()">2 Profiles</a></li>
+          <li><a href="#services" onclick="closeNav()">Services</a></li>
+          <li><a href="#gallery" onclick="closeNav()">Gallery</a></li>
+          <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div class="kicker"><i class="fa-solid fa-truck-pickup"></i> 24/7 Heavy Lifting &amp; Recovery • Jammu &amp; Kashmir</div>
+      <h1>Reliable Heavy Lifting With <span>Shaban Crane Service</span></h1>
+      <p>Serving Gulmarg and Srinagar with fast dispatch, experienced operators, and two verified listing locations for construction, roadside recovery, and industrial lifting.</p>
+      <div class="btn-row">
+        <a class="btn btn-call" href="tel:+918491070717"><i class="fa-solid fa-phone"></i> Call 8491070717</a>
+        <a class="btn btn-wa" href="https://wa.me/918491070717?text=Hello%20Shaban%20Crane%20Service%2C%20I%20need%20crane%20assistance." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Now</a>
+        <a class="btn btn-amber" href="#contact"><i class="fa-solid fa-clipboard-check"></i> Request Quote</a>
+        <a class="btn btn-ghost" href="#gallery"><i class="fa-solid fa-photo-film"></i> View Fleet</a>
+      </div>
+
+      <div class="social-strip">
+        <a class="btn btn-fb" href="https://www.facebook.com/share/1E1mBMfKK3/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        <a class="btn btn-yt" href="https://youtube.com/@shabancraneservice.jammuan6988?si=ql-EFR2KKadgjrzu" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/crane_service_magam?dmpr=MWxtaGNrM3phbHd0aQ==" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric"><strong>2 Profiles</strong><span>Gulmarg &amp; Batmaloo Listings</span></div>
+    <div class="metric"><strong>24/7</strong><span>Emergency Dispatch</span></div>
+    <div class="metric"><strong>19+ Photos</strong><span>Real Fleet &amp; Work</span></div>
+    <div class="metric"><strong>2 Videos</strong><span>Live Site Operations</span></div>
+  </div>
+
+  <!-- 2 PROFILES & MAP LOCATIONS -->
+  <section id="locations">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Two Verified Profiles</span>
+        <h2>Addresses &amp; Map Listings</h2>
+        <p>Both branches are connected for faster coverage across Gulmarg, Magam, Batmaloo, and Srinagar.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Profile 1 — Gulmarg Listing</h3>
+          <p><i class="fa-solid fa-location-dot" style="color:var(--amber);margin-right:6px;"></i> Road, Gulmarg, Jammu and Kashmir 193403</p>
+          <div class="map-frame">
+            <iframe
+              title="Shaban Crane Service Gulmarg Map"
+              src="https://www.google.com/maps?q=Road,+Gulmarg,+Jammu+and+Kashmir+193403&output=embed"
+              width="100%" height="260" style="border:0;" loading="lazy"></iframe>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn btn-call" href="tel:+918491070717"><i class="fa-solid fa-phone"></i> Call</a>
+            <a class="btn btn-wa" href="https://wa.me/918491070717?text=Inquiry%20for%20Shaban%20Crane%20Service%20-%20Gulmarg%20Branch" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Profile 2 — Batmaloo, Srinagar Listing</h3>
+          <p><i class="fa-solid fa-location-dot" style="color:var(--amber);margin-right:6px;"></i> Rd New Colony Batmaloo, Mominabad, Srinagar, Jammu and Kashmir 190009</p>
+          <div class="map-frame">
+            <iframe
+              title="Shaban Crane Service Batmaloo Srinagar Map"
+              src="https://www.google.com/maps?q=Rd+New+Colony+Batmaloo,+Mominabad,+Srinagar,+Jammu+and+Kashmir+190009&output=embed"
+              width="100%" height="260" style="border:0;" loading="lazy"></iframe>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn btn-call" href="tel:+918491070717"><i class="fa-solid fa-phone"></i> Call</a>
+            <a class="btn btn-wa" href="https://wa.me/918491070717?text=Inquiry%20for%20Shaban%20Crane%20Service%20-%20Srinagar%20Batmaloo%20Branch" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Capabilities</span>
+        <h2>Crane &amp; Recovery Services</h2>
+        <p>Built for mountain roads, highway breakdowns, construction sites, and heavy equipment shifting.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Highway &amp; Snow Recovery</h3>
+          <p>Rapid towing and winching support for stuck vehicles along Gulmarg, Tangmarg, and Srinagar routes.</p>
+        </div>
+        <div class="card">
+          <h3>Construction &amp; Site Lifting</h3>
+          <p>Safe hoisting for steel, generators, containers, and building materials with trained operators.</p>
+        </div>
+        <div class="card">
+          <h3>Commercial &amp; Fleet Shifting</h3>
+          <p>Dependable multi-branch coordination so projects stay on schedule without downtime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY & VIDEOS -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Proof of Work</span>
+        <h2>Photos &amp; Site Videos</h2>
+        <p>Tap any photo to inspect full screen, or play the uploaded operation videos.</p>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+
+      <div class="video-grid">
+        <div class="video-box">
+          <video controls preload="metadata" src="VID-20261223-WA0057.mp4"></video>
+          <div class="video-label">Site Operation Video 1</div>
+        </div>
+        <div class="video-box">
+          <video controls preload="metadata" src="VID-20261223-WA0058.mp4"></video>
+          <div class="video-label">Site Operation Video 2</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Direct Dispatch</span>
+        <h2>Book or Request Callback</h2>
+        <p>Send your location and requirement straight to WhatsApp (+91 8491070717).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Instant Booking Form</h3>
+          <form onsubmit="sendInquiry(event)">
+            <div class="form-grid">
+              <div>
+                <label for="name">Your Name *</label>
+                <input id="name" type="text" required placeholder="Enter name" />
+              </div>
+              <div>
+                <label for="phone">Your Phone *</label>
+                <input id="phone" type="tel" required placeholder="Enter mobile number" />
+              </div>
+              <div class="full">
+                <label for="branch">Preferred Listing Profile</label>
+                <select id="branch">
+                  <option value="Gulmarg (193403)">Gulmarg — Road, Gulmarg, J&amp;K 193403</option>
+                  <option value="Srinagar Batmaloo (190009)">Srinagar — Rd New Colony Batmaloo, Mominabad, J&amp;K 190009</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="notes">Pickup / Work Details</label>
+                <textarea id="notes" rows="3" placeholder="Vehicle type, load, or exact landmark..."></textarea>
+              </div>
+              <div class="full">
+                <button class="btn btn-wa" style="width:100%;justify-content:center;" type="submit">
+                  <i class="fa-brands fa-whatsapp"></i> Send Inquiry on WhatsApp
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Connect &amp; Social Profiles</h3>
+          <p style="margin-bottom:14px;">Phone / WhatsApp: <a href="tel:+918491070717" style="color:var(--amber);font-weight:700;text-decoration:none;">+91 8491070717</a></p>
+          <div class="btn-row">
+            <a class="btn btn-call" href="tel:+918491070717"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a class="btn btn-wa" href="https://wa.me/918491070717" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            <a class="btn btn-fb" href="https://www.facebook.com/share/1E1mBMfKK3/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+            <a class="btn btn-yt" href="https://youtube.com/@shabancraneservice.jammuan6988?si=ql-EFR2KKadgjrzu" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+            <a class="btn btn-ig" href="https://www.instagram.com/crane_service_magam?dmpr=MWxtaGNrM3phbHd0aQ==" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Shaban Crane Service</h4>
+        <p>Call / WhatsApp: <a href="tel:+918491070717">8491070717</a></p>
+      </div>
+      <div>
+        <h4>Locations</h4>
+        <p>Road, Gulmarg, Jammu and Kashmir 193403</p>
+        <p>Rd New Colony Batmaloo, Mominabad, Srinagar, Jammu and Kashmir 190009</p>
+      </div>
+      <div>
+        <h4>Social Links</h4>
+        <a href="https://www.facebook.com/share/1E1mBMfKK3/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://youtube.com/@shabancraneservice.jammuan6988?si=ql-EFR2KKadgjrzu" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/crane_service_magam?dmpr=MWxtaGNrM3phbHd0aQ==" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="copy">&copy; <span id="yr"></span> Shaban Crane Service. All rights reserved.</div>
+  </footer>
+
+  <div class="float-actions">
+    <a class="fab fab-call" href="tel:+918491070717" aria-label="Call 8491070717"><i class="fa-solid fa-phone"></i></a>
+    <a class="fab fab-wa" href="https://wa.me/918491070717?text=Hello%20Shaban%20Crane%20Service%2C%20I%20need%20crane%20service." target="_blank" rel="noopener" aria-label="WhatsApp 8491070717"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modalImg" src="" alt="Crane Photo Preview" />
+  </div>
+
+  <script>
+    const photos = [
+      "IMG-20260716-WA0003.jpg",
+      "IMG-20261223-WA0040.jpg",
+      "IMG-20261223-WA0041.jpg",
+      "IMG-20261223-WA0042.jpg",
+      "IMG-20261223-WA0043.jpg",
+      "IMG-20261223-WA0044.jpg",
+      "IMG-20261223-WA0045.jpg",
+      "IMG-20261223-WA0046.jpg",
+      "IMG-20261223-WA0047.jpg",
+      "IMG-20261223-WA0048.jpg",
+      "IMG-20261223-WA0049.jpg",
+      "IMG-20261223-WA0050.jpg",
+      "IMG-20261223-WA0051.jpg",
+      "IMG-20261223-WA0052.jpg",
+      "IMG-20261223-WA0053.jpg",
+      "IMG-20261223-WA0054.jpg",
+      "IMG-20261223-WA0055.jpg",
+      "IMG-20261223-WA0056.jpg",
+      "logo%20IMG-20260716-WA0003.jpg"
+    ];
+
+    const grid = document.getElementById("photoGrid");
+    grid.innerHTML = photos.map((file, i) => `
+      <div class="photo-tile" onclick="openModal('${file}')">
+        <img src="${file}" alt="Shaban Crane Service Photo ${i + 1}" loading="lazy" />
+      </div>
+    `).join("");
+
+    function toggleNav() { document.getElementById("navList").classList.toggle("open"); }
+    function closeNav() { document.getElementById("navList").classList.remove("open"); }
+    function openModal(src) { document.getElementById("modalImg").src = src; document.getElementById("modal").classList.add("open"); }
+    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+    function sendInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const branch = document.getElementById("branch").value;
+      const notes = document.getElementById("notes").value.trim();
+      const text = `Hello Shaban Crane Service%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AListing: ${encodeURIComponent(branch)}%0ADetails: ${encodeURIComponent(notes || "N/A")}`;
+      window.open(`https://wa.me/918491070717?text=${text}`, "_blank");
+    }
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
